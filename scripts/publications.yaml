@@ -1,5 +1,16 @@
+- title: "CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models"
+  author: Fengcheng Yu, Dhruv Parikh, Thang Vu, Maulik Bhatt, Yu Zeng, Junjie Ye, Igor Vasiljevic, Rowan Thomas McAllister, Charles C Ochoa, Yue Wang†, Vitor Campagnolo Guizilini†
+  highlight: true
+  conference: arXiv preprint
+  year: 2026
+  teaser_url: images/projects/closewam_teaser.jpg
+  teaser_video: images/projects/closewam_teaser.mp4
+  arxiv_url: https://arxiv.org/abs/2612.05381
+  description: A driving world-action model with closed-loop self-correction. In training, it drives in scenes reconstructed from real logs until a privileged teacher takes over, then learns from the teacher's recovery trajectory and the video rendered along it. At deployment, a training-free calibration rescales the next plan when the vehicle turns less than requested. Reaches a mean driving score of 75.8 on the NavSafe closed-loop benchmark.
+
 - title: "DriveReferee: Geometric Safety Verdicts Need Not Be Learned for Driving World-Action Models"
   author: Fengcheng Yu, Dhruv Parikh, Junjie Ye, Maulik Bhatt, Thang Vu, Igor Vasiljevic, Vitor Guizilini†, Yue Wang†
+  highlight: true
   conference: arXiv preprint
   year: 2026
   status: Submitted to ICRA 2027
@@ -21,6 +32,7 @@
 
 - title: Deflickering Vision-Based Occupancy Networks through Lightweight Spatio-Temporal Correlation
   author: Fengcheng Yu*, Haoran Xu*, Canming Xia, Ziyang Zong, Guang Tan†
+  highlight: true
   conference: Pattern Recognition
   conference_abbr: PR
   year: 2026

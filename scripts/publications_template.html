@@ -1,34 +1,36 @@
 <div>
     <h2>Publications</h2>
-    <table id="tbPublications" width="100%">
+    <table id="tbPublications" width="100%" style="border-collapse: collapse;">
         {%- for paper in publications %}
-        <tr>
-            <td width="306">
+        <tr{% if paper.highlight %} style="background: #ffffd0;"{% endif %}>
+            <td width="200" style="padding: 10px 0 10px 14px;">
                 {%- if paper.teaser_video %}
-                <video src="{{ paper.teaser_video }}" poster="{{ paper.teaser_url }}" width="285" autoplay loop muted playsinline preload="metadata" style="box-shadow: 4px 4px 8px #888; display: block;"></video>
+                <video src="{{ paper.teaser_video }}" poster="{{ paper.teaser_url }}" width="200" autoplay loop muted playsinline preload="metadata" style="box-shadow: 2px 2px 6px #999; display: block;"></video>
                 {%- else %}
-                <img src="{{ paper.teaser_url }}" width="285px" style="box-shadow: 4px 4px 8px #888">
+                <img src="{{ paper.teaser_url }}" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
                 {%- endif %}
             </td>
-            <td>
-                <p style="color: #080808; font-size: 20px; font-style: normal; margin-bottom: 0;">{{ paper.title }}</p>
-                <p style="font-size: 14px; margin-top: 0; margin-bottom: 1;">{% if paper.conference %}<em>{{ paper.conference }}</em>{% if paper.conference_abbr %} (<i><b>{{ paper.conference_abbr }}</b></i>){% endif %},{% if paper.oral %}<i><b>{{ paper.oral }},</b></i>{% endif %} {{ paper.year }}.{% if paper.status %} <em>{{ paper.status }}.</em>{% endif %}{% else %}<em>{{ paper.status }}</em>, {{ paper.year }}.{% endif %}</p>
-                <p style="color: #333;">
+            <td style="padding: 10px 14px 10px 20px;">
+                <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">{{ paper.title }}</p>
+                <p style="font-size: 14px; margin: 2px 0 0;">{% if paper.conference %}<em>{{ paper.conference }}</em>{% if paper.conference_abbr %} (<i><b>{{ paper.conference_abbr }}</b></i>){% endif %},{% if paper.oral %}<i><b>{{ paper.oral }},</b></i>{% endif %} {{ paper.year }}.{% if paper.status %} <em>{{ paper.status }}.</em>{% endif %}{% else %}<em>{{ paper.status }}</em>, {{ paper.year }}.{% endif %}</p>
+                <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
                     {% for author in paper.author.split(', ') %}{% if 'Fengcheng Yu' in author %}<b>{{author}}</b>{% else %}{{author}}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
                 </p>
                 {%- if paper.description %}
-                <p style="color: #555; font-size: 14px; margin-top: 0;">{{ paper.description }}</p>
-                {% endif -%}
-                <p>
+                <p style="color: #555; font-size: 14px; margin: 4px 0 0;">{{ paper.description }}</p>
+                {%- endif %}
+                {%- if paper.project_url or paper.paper_url or paper.arxiv_url or paper.publisher_url or paper.code_url %}
+                <p style="font-size: 15px; margin: 5px 0 0;">
                     {%- if paper.project_url %}<a href="{{ paper.project_url }}" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a>{% endif -%}
                     {%- if paper.paper_url %}<a href="{{ paper.paper_url }}" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a>{% endif -%}
                     {%- if paper.arxiv_url %}<a href="{{ paper.arxiv_url }}" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a>{% endif -%}
                     {%- if paper.publisher_url %}<a href="{{ paper.publisher_url }}" style="color: #008CBA;"><i class="fas fa-book"></i> {{ paper.publisher_label or 'Publisher' }} </a>{% endif -%}
                     {%- if paper.code_url %}<a href="{{ paper.code_url }}" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a>{% endif -%}
                 </p>
+                {%- endif %}
             </td>
         </tr>
         {% endfor -%}
     </table>
-    <p style="font-size: 13px; color: #777; margin-top: 0;">* Equal contribution. &nbsp;&dagger; Corresponding author.</p>
+    <p style="font-size: 13px; color: #777; margin-top: 6px;">* Equal contribution. &nbsp;&dagger; Corresponding author.</p>
 </div>
