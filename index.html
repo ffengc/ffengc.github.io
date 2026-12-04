@@ -78,6 +78,7 @@
     <h2>News</h2>
     <div style="max-height: 130px; overflow-y: auto; border: 1px solid #ddd; background: #fafafa; padding: 8px 4px; margin-bottom: 28px;">
       <ul id="news" style="font-size: 14px; line-height: 1.4; margin: 0; padding-left: 22px;">
+        <li>[2026/12/03] Our new paper <a href="https://arxiv.org/abs/2612.05381">CLoSe-WAM</a> is now available on arXiv.</li>
         <li>[2026/09/29] Our new paper <a href="https://arxiv.org/abs/2609.37970">PhysWAM</a> is now available on arXiv.</li>
         <li>[2026/09/19] Our new paper <a href="https://arxiv.org/abs/2609.22762">DriveReferee</a> is now available on arXiv, with a <a href="https://ffengc.github.io/drivereferee/">project page</a>.</li>
         <li>[2026/09/16] Our <a href="https://arxiv.org/abs/2502.15438">OccLinker</a> paper has been accepted by <em>Pattern Recognition</em>! 🎉</li>
@@ -89,98 +90,112 @@
 
     <div>
         <h2>Publications</h2>
-        <table id="tbPublications" width="100%">
-            <tr>
-                <td width="306">
-                    <video src="images/projects/drivereferee_teaser.mp4" poster="images/projects/drivereferee_teaser.jpg" width="285" autoplay loop muted playsinline preload="metadata" style="box-shadow: 4px 4px 8px #888; display: block;"></video>
+        <table id="tbPublications" width="100%" style="border-collapse: collapse;">
+            <tr style="background: #ffffd0;">
+                <td width="200" style="padding: 10px 0 10px 14px;">
+                    <video src="images/projects/closewam_teaser.mp4" poster="images/projects/closewam_teaser.jpg" width="200" autoplay loop muted playsinline preload="metadata" style="box-shadow: 2px 2px 6px #999; display: block;"></video>
                 </td>
-                <td>
-                    <p style="color: #080808; font-size: 20px; font-style: normal; margin-bottom: 0;">DriveReferee: Geometric Safety Verdicts Need Not Be Learned for Driving World-Action Models</p>
-                    <p style="font-size: 14px; margin-top: 0; margin-bottom: 1;"><em>arXiv preprint</em>, 2026. <em>Submitted to ICRA 2027.</em></p>
-                    <p style="color: #333;">
+                <td style="padding: 10px 14px 10px 20px;">
+                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models</p>
+                    <p style="font-size: 14px; margin: 2px 0 0;"><em>arXiv preprint</em>, 2026.</p>
+                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                        <b>Fengcheng Yu</b>, Dhruv Parikh, Thang Vu, Maulik Bhatt, Yu Zeng, Junjie Ye, Igor Vasiljevic, Rowan Thomas McAllister, Charles C Ochoa, Yue Wang†, Vitor Campagnolo Guizilini†
+                    </p>
+                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A driving world-action model with closed-loop self-correction. In training, it drives in scenes reconstructed from real logs until a privileged teacher takes over, then learns from the teacher's recovery trajectory and the video rendered along it. At deployment, a training-free calibration rescales the next plan when the vehicle turns less than requested. Reaches a mean driving score of 75.8 on the NavSafe closed-loop benchmark.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://arxiv.org/abs/2612.05381" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
+                </td>
+            </tr>
+        
+            <tr style="background: #ffffd0;">
+                <td width="200" style="padding: 10px 0 10px 14px;">
+                    <video src="images/projects/drivereferee_teaser.mp4" poster="images/projects/drivereferee_teaser.jpg" width="200" autoplay loop muted playsinline preload="metadata" style="box-shadow: 2px 2px 6px #999; display: block;"></video>
+                </td>
+                <td style="padding: 10px 14px 10px 20px;">
+                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">DriveReferee: Geometric Safety Verdicts Need Not Be Learned for Driving World-Action Models</p>
+                    <p style="font-size: 14px; margin: 2px 0 0;"><em>arXiv preprint</em>, 2026. <em>Submitted to ICRA 2027.</em></p>
+                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
                         <b>Fengcheng Yu</b>, Dhruv Parikh, Junjie Ye, Maulik Bhatt, Thang Vu, Igor Vasiljevic, Vitor Guizilini†, Yue Wang†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin-top: 0;">An analytic referee that executes the evaluator's known geometric safety rule on a scene state predicted from a single front camera, used both to distill safety preferences into a driving world-action model and to select safer candidates at deployment. Reaches 92.02 PDMS on the full NAVSIM navtest.</p>
-                    <p><a href="https://ffengc.github.io/drivereferee/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2609.22762" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://github.com/ffengc/drivereferee" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a></p>
+                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">An analytic referee that executes the evaluator's known geometric safety rule on a scene state predicted from a single front camera, used both to distill safety preferences into a driving world-action model and to select safer candidates at deployment. Reaches 92.02 PDMS on the full NAVSIM navtest.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/drivereferee/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2609.22762" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://github.com/ffengc/drivereferee" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a></p>
                 </td>
             </tr>
         
             <tr>
-                <td width="306">
-                    <img src="images/physwam.png" width="285px" style="box-shadow: 4px 4px 8px #888">
+                <td width="200" style="padding: 10px 0 10px 14px;">
+                    <img src="images/physwam.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
                 </td>
-                <td>
-                    <p style="color: #080808; font-size: 20px; font-style: normal; margin-bottom: 0;">PhysWAM: Physically Consistent World Action Model for Autonomous Driving</p>
-                    <p style="font-size: 14px; margin-top: 0; margin-bottom: 1;"><em>arXiv preprint</em>, 2026. <em>Submitted to ICLR 2027.</em></p>
-                    <p style="color: #333;">
+                <td style="padding: 10px 14px 10px 20px;">
+                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">PhysWAM: Physically Consistent World Action Model for Autonomous Driving</p>
+                    <p style="font-size: 14px; margin: 2px 0 0;"><em>arXiv preprint</em>, 2026. <em>Submitted to ICLR 2027.</em></p>
+                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
                         Dhruv Parikh, <b>Fengcheng Yu</b>, Quankai Gao, Jiawei Yang, Junjie Ye, Maulik Bhatt, Thang Vu, Charles Ochoa, Rowan McAllister, Igor Vasiljevic, Rajgopal Kannan, Viktor Prasanna, Vitor Guizilini†, Yue Wang†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin-top: 0;">A unified world-action model that co-denoises multiview video, metric depth, and ego motion in a single flow-matching transformer. Coupled Point Projection (CPP) aligns the generated depth and ego motion with recorded LiDAR to promote physical consistency, and a label-free consensus rule selects trajectories without a learned scorer or simulator feedback.</p>
-                    <p><a href="https://arxiv.org/abs/2609.37970" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
+                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A unified world-action model that co-denoises multiview video, metric depth, and ego motion in a single flow-matching transformer. Coupled Point Projection (CPP) aligns the generated depth and ego motion with recorded LiDAR to promote physical consistency, and a label-free consensus rule selects trajectories without a learned scorer or simulator feedback.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://arxiv.org/abs/2609.37970" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
                 </td>
             </tr>
         
-            <tr>
-                <td width="306">
-                    <img src="images/deflickering_occ.png" width="285px" style="box-shadow: 4px 4px 8px #888">
+            <tr style="background: #ffffd0;">
+                <td width="200" style="padding: 10px 0 10px 14px;">
+                    <img src="images/deflickering_occ.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
                 </td>
-                <td>
-                    <p style="color: #080808; font-size: 20px; font-style: normal; margin-bottom: 0;">Deflickering Vision-Based Occupancy Networks through Lightweight Spatio-Temporal Correlation</p>
-                    <p style="font-size: 14px; margin-top: 0; margin-bottom: 1;"><em>Pattern Recognition</em> (<i><b>PR</b></i>), 2026.</p>
-                    <p style="color: #333;">
+                <td style="padding: 10px 14px 10px 20px;">
+                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">Deflickering Vision-Based Occupancy Networks through Lightweight Spatio-Temporal Correlation</p>
+                    <p style="font-size: 14px; margin: 2px 0 0;"><em>Pattern Recognition</em> (<i><b>PR</b></i>), 2026.</p>
+                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
                         <b>Fengcheng Yu*</b>, Haoran Xu*, Canming Xia, Ziyang Zong, Guang Tan†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin-top: 0;">OccLinker, a plug-in that mines motion from discarded high-frequency frames to correct current-frame predictions. Raises mIoU by up to +3.09 across 4 base occupancy networks at 2.29% added memory, and improves temporal consistency by up to +7.68.</p>
-                    <p><a href="https://ffengc.github.io/occlinker/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2502.15438" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://doi.org/10.1016/j.patcog.2026.114988" style="color: #008CBA;"><i class="fas fa-book"></i> Elsevier </a><a href="https://github.com/ffengc/occlinker" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a></p>
+                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">OccLinker, a plug-in that mines motion from discarded high-frequency frames to correct current-frame predictions. Raises mIoU by up to +3.09 across 4 base occupancy networks at 2.29% added memory, and improves temporal consistency by up to +7.68.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/occlinker/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2502.15438" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://doi.org/10.1016/j.patcog.2026.114988" style="color: #008CBA;"><i class="fas fa-book"></i> Elsevier </a><a href="https://github.com/ffengc/occlinker" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a></p>
                 </td>
             </tr>
         
             <tr>
-                <td width="306">
-                    <img src="images/cargaze.png" width="285px" style="box-shadow: 4px 4px 8px #888">
+                <td width="200" style="padding: 10px 0 10px 14px;">
+                    <img src="images/cargaze.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
                 </td>
-                <td>
-                    <p style="color: #080808; font-size: 20px; font-style: normal; margin-bottom: 0;">Real-Time Multi-Camera Gaze Tracking for In-Vehicle Perception</p>
-                    <p style="font-size: 14px; margin-top: 0; margin-bottom: 1;"><em>Manuscript under double-blind review</em>, 2026.</p>
-                    <p style="color: #333;">
+                <td style="padding: 10px 14px 10px 20px;">
+                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">Real-Time Multi-Camera Gaze Tracking for In-Vehicle Perception</p>
+                    <p style="font-size: 14px; margin: 2px 0 0;"><em>Manuscript under double-blind review</em>, 2026.</p>
+                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
                         Chunyu Xia, Christina Suyong Shin, <b>Fengcheng Yu</b>, Chuan Li, Fan Bai, Harsha V. Madhyastha, Ramesh Govindan†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin-top: 0;">A real-time mobile sensing system that synchronizes multiple camera streams to track driver attention under limited hardware resources.</p>
-                    <p></p>
+                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A real-time mobile sensing system that synchronizes multiple camera streams to track driver attention under limited hardware resources.</p>
                 </td>
             </tr>
         
             <tr>
-                <td width="306">
-                    <img src="images/llm.png" width="285px" style="box-shadow: 4px 4px 8px #888">
+                <td width="200" style="padding: 10px 0 10px 14px;">
+                    <img src="images/llm.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
                 </td>
-                <td>
-                    <p style="color: #080808; font-size: 20px; font-style: normal; margin-bottom: 0;">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</p>
-                    <p style="font-size: 14px; margin-top: 0; margin-bottom: 1;"><em>AAAI Conference on Artificial Intelligence</em> (<i><b>AAAI'26</b></i>), 2026.</p>
-                    <p style="color: #333;">
+                <td style="padding: 10px 14px 10px 20px;">
+                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</p>
+                    <p style="font-size: 14px; margin: 2px 0 0;"><em>AAAI Conference on Artificial Intelligence</em> (<i><b>AAAI'26</b></i>), 2026.</p>
+                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
                         Ziyang Zong, Guanying Chen, Zhaohuan Zhan, <b>Fengcheng Yu</b>, Guang Tan†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin-top: 0;">A two-stage pipeline where an LLM drafts the initial layout by chain-of-thought prompting and a conditional diffusion model refines it under physical constraints, without domain-specific training data.</p>
-                    <p><a href="https://ojs.aaai.org/index.php/AAAI/article/view/38417" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a><a href="https://arxiv.org/abs/2411.12279" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
+                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A two-stage pipeline where an LLM drafts the initial layout by chain-of-thought prompting and a conditional diffusion model refines it under physical constraints, without domain-specific training data.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/38417" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a><a href="https://arxiv.org/abs/2411.12279" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
                 </td>
             </tr>
         
             <tr>
-                <td width="306">
-                    <img src="images/pd-model.png" width="285px" style="box-shadow: 4px 4px 8px #888">
+                <td width="200" style="padding: 10px 0 10px 14px;">
+                    <img src="images/pd-model.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
                 </td>
-                <td>
-                    <p style="color: #080808; font-size: 20px; font-style: normal; margin-bottom: 0;">Parkinson's severity diagnosis explainable model based on 3D multi-head attention residual network</p>
-                    <p style="font-size: 14px; margin-top: 0; margin-bottom: 1;"><em>Computers in Biology and Medicine</em> (<i><b>CIBM</b></i>), 2024.</p>
-                    <p style="color: #333;">
+                <td style="padding: 10px 14px 10px 20px;">
+                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">Parkinson's severity diagnosis explainable model based on 3D multi-head attention residual network</p>
+                    <p style="font-size: 14px; margin: 2px 0 0;"><em>Computers in Biology and Medicine</em> (<i><b>CIBM</b></i>), 2024.</p>
+                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
                         Jiehui Huang, Lishan Lin, <b>Fengcheng Yu</b>, Xuedong He, Wenhui Song, Jiaying Lin, Zhenchao Tang, Kang Yuan, Yucheng Li, Haofan Huang, Zhong Pei†, Wenbiao Xian†, Calvin Yu-Chian Chen†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin-top: 0;">MARNet, a 3D multi-head attention residual network pairing attention convolutions with an LSTM backbone to grade Parkinson's severity on the Hoehn-Yahr scale from short smartphone videos of facial expressions.</p>
-                    <p><a href="https://www.sciencedirect.com/science/article/pii/S001048252400043X" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a></p>
+                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">MARNet, a 3D multi-head attention residual network pairing attention convolutions with an LSTM backbone to grade Parkinson's severity on the Hoehn-Yahr scale from short smartphone videos of facial expressions.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://www.sciencedirect.com/science/article/pii/S001048252400043X" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a></p>
                 </td>
             </tr>
             </table>
-        <p style="font-size: 13px; color: #777; margin-top: 0;">* Equal contribution. &nbsp;&dagger; Corresponding author.</p>
+        <p style="font-size: 13px; color: #777; margin-top: 6px;">* Equal contribution. &nbsp;&dagger; Corresponding author.</p>
     </div>
 
     <h2>Education</h2>
