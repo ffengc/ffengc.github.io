@@ -6,6 +6,7 @@
   teaser_url: images/projects/closewam_teaser.jpg
   teaser_video: images/projects/closewam_teaser.mp4
   arxiv_url: https://arxiv.org/abs/2612.05381
+  code_url: https://github.com/ffengc/CLoSe-WAM
   description: A driving world-action model with closed-loop self-correction. In training, it drives in scenes reconstructed from real logs until a privileged teacher takes over, then learns from the teacher's recovery trajectory and the video rendered along it. At deployment, a training-free calibration rescales the next plan when the vehicle turns less than requested. Reaches a mean driving score of 75.8 on the NavSafe closed-loop benchmark.
 
 - title: "DriveReferee: Geometric Safety Verdicts Need Not Be Learned for Driving World-Action Models"
