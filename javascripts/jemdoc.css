@@ -1,5 +1,56 @@
 /* Default css file for jemdoc. */
 
+/* Colours. Light by default; dark when <html data-theme="dark">, which the script at the top of
+   index.html sets from the system's light/dark setting or the visitor's choice. index.html's inline
+   styles use these variables instead of fixed colours, so both themes come from this block. */
+:root {
+  --page: #eeeeee;            /* around the page */
+  --paper: #ffffff;           /* the page itself */
+  --text: #000000;
+  --title: #080808;           /* paper and project titles */
+  --text-2: #333333;          /* author lists, GitHub icon */
+  --text-3: #444444;          /* research-area line under the role */
+  --text-4: #555555;          /* descriptions, camera icon */
+  --text-5: #777777;          /* project subtitles, footnote */
+  --heading: #527bbd;
+  --rule: #aaaaaa;            /* line under headings */
+  --link: #224b8d;
+  --accent: #008CBA;          /* paper and project links, <summary> */
+  --highlight: #ffffd0;       /* the user's own papers */
+  --box: #fafafa;             /* News box */
+  --box-line: #dddddd;
+  --footer: #c0c0c0;
+  --toggle: #6b6b69;          /* theme switch */
+  --avatar-shadow: #888888;
+  --figure-shadow: #999999;   /* paper teasers */
+  --thumb-shadow: #aaaaaa;    /* project thumbnails */
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --page: #0c0c0c;
+  --paper: #161616;
+  --text: #e2e2df;
+  --title: #f0f0ed;
+  --text-2: #c8c8c4;
+  --text-3: #b4b4b0;
+  --text-4: #a2a29e;
+  --text-5: #868682;
+  --heading: #8fb0e3;
+  --rule: #353535;
+  --link: #94b6ee;
+  --accent: #4db5dc;
+  --highlight: #29241a;
+  --box: #1c1c1c;
+  --box-line: #2f2f2f;
+  --footer: #333333;
+  --toggle: #8a8a87;
+  --avatar-shadow: rgba(0, 0, 0, 0.6);
+  --figure-shadow: rgba(0, 0, 0, 0.55);
+  --thumb-shadow: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
 table#tlayout {
     border: none;
     border-collapse: separate;
@@ -13,13 +64,13 @@ body {
 }
 */
 html {
-  background-color: #eeeeee;
+  background-color: var(--page);
 }
 
 body {
   font-family: Georgia, serif;
-  color: #000;
-  background-color: #ffffff;
+  color: var(--text);
+  background-color: var(--paper);
   text-align:left; /* for IE */
   margin-top: 30px;
   margin-bottom: 30px;
@@ -55,7 +106,7 @@ body {
 	padding-left: 1.0em;
 	padding-right: 1.0em;
     border: none;
-    background: white;
+    background: var(--paper);
     text-align: left;
     vertical-align: top;
 }
@@ -75,7 +126,7 @@ pre, tt {
 }
 
 a, a > tt {
-	color: #224b8d;
+	color: var(--link);
 	text-decoration: none;
 }
 
@@ -136,13 +187,13 @@ strong {
 
 
 h1, h2, h3 {
-	color: #527bbd;
+	color: var(--heading);
 	margin-top: 0.7em;
 	margin-bottom: 0.5em;
 	padding-bottom: 0.2em;
 	line-height: 1.0;
 	padding-top: 0.5em;
-	border-bottom: 1px solid #aaaaaa;
+	border-bottom: 1px solid var(--rule);
 }
 
 h1 {
@@ -178,10 +229,10 @@ pre {
 
 div#footer {
 	font-size: small;
-	border-top: 1px solid #c0c0c0;
+	border-top: 1px solid var(--footer);
 	padding-top: 0.1em;
 	margin-top: 4.0em;
-	color: #c0c0c0;
+	color: var(--footer);
 }
 
 div#footer a {
@@ -371,4 +422,57 @@ img {
 table.imgtable, table.imgtable td {
     border: none;
     text-align: left;
+}
+
+/* Theme switch: Auto (follows the system setting) / Light / Dark. It sits in the band above the
+   page, at its right edge. */
+body {
+  position: relative;
+}
+
+#theme-toggle {
+  position: absolute;
+  top: -25px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--toggle);
+  font: 500 11px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#theme-toggle:hover { color: var(--text); }
+#theme-toggle[hidden] { display: none; }
+#theme-toggle svg { display: none; width: 13px; height: 13px; }
+#theme-toggle[data-mode="auto"] .icon-auto,
+#theme-toggle[data-mode="light"] .icon-light,
+#theme-toggle[data-mode="dark"] .icon-dark { display: block; }
+
+/* Dark theme details. The school seals are dark lines on a transparent background, so they turn
+   light. Figures keep their colours but are dimmed a little, and come back to full brightness under
+   the pointer. */
+:root[data-theme="dark"] #tbEducation img {
+  filter: brightness(0) invert(0.86);
+}
+:root[data-theme="dark"] #tbPublications img,
+:root[data-theme="dark"] #tbPublications video,
+:root[data-theme="dark"] #tbProjects img {
+  filter: brightness(0.86);
+  transition: filter 0.3s;
+}
+:root[data-theme="dark"] #tbPublications tr:hover img,
+:root[data-theme="dark"] #tbPublications tr:hover video,
+:root[data-theme="dark"] #tbProjects tr:hover img {
+  filter: none;
+}
+
+/* Switching themes cross-fades the page where the browser supports view transitions. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }

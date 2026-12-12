@@ -2,6 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
 
 <head>
+  <script>
+    // Theme before first paint: the visitor's choice, or the system's light/dark setting (Auto).
+    (function () {
+      var root = document.documentElement, mode = 'auto';
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      try { mode = localStorage.getItem('homepage:theme') || 'auto'; } catch (e) {}
+      if (mode !== 'light' && mode !== 'dark') mode = 'auto';
+      root.setAttribute('data-theme-mode', mode);
+      root.setAttribute('data-theme', mode === 'auto' ? (dark ? 'dark' : 'light') : mode);
+    })();
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
   <link rel="shortcut icon" href="images/favicon.ico">
   <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
@@ -14,7 +25,7 @@
     details > summary {
       cursor: pointer;
       font-size: 15px;
-      color: #008CBA;
+      color: var(--accent);
       padding: 6px 0;
       outline: none;
     }
@@ -27,6 +38,13 @@
 </head>
 
 <body>
+
+  <button type="button" id="theme-toggle" data-mode="auto" hidden>
+    <svg class="icon-auto" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+    <svg class="icon-light" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-linecap="round"/></svg>
+    <svg class="icon-dark" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg>
+    <span>Auto</span>
+  </button>
 
   <div id="layout-content" style="margin-top:25px">
 
@@ -41,7 +59,7 @@
             </div>
 
             <h3>M.S. Student in Computer Science</h3>
-            <p style="color: #444; margin-top: -8px; margin-bottom: 12px;">
+            <p style="color: var(--text-3); margin-top: -8px; margin-bottom: 12px;">
               3D Scene Understanding &middot; Generative World Models &middot; Reliable Embodied Decision-Making
             </p>
             <p>
@@ -52,16 +70,16 @@
               Email: <a href="mailto:fyu54107@usc.edu">fyu54107 [at] usc.edu</a>
             </p>
             <p>
-              <a href="https://github.com/ffengc" title="GitHub" style="margin-right: 10px; color: #333; font-size: 28px;"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/ffengc" title="GitHub" style="margin-right: 10px; color: var(--text-2); font-size: 28px;"><i class="fab fa-github"></i></a>
               <a href="https://www.linkedin.com/in/fengcheng-yu-20811a37b" title="LinkedIn" style="margin-right: 10px; color: #0077B5; font-size: 28px;"><i class="fab fa-linkedin"></i></a>
               <a href="https://scholar.google.com/citations?user=cf1g9Z8AAAAJ&hl=en" title="Google Scholar" style="margin-right: 10px; color: #4285F4; font-size: 28px;"><i class="fas fa-graduation-cap"></i></a>
               <a href="https://orcid.org/0009-0003-0831-9817" title="ORCID" style="margin-right: 10px; color: #A6CE39; font-size: 28px;"><i class="fab fa-orcid"></i></a>
               <a href="mailto:fyu54107@usc.edu" title="Email" style="margin-right: 10px; color: #D44638; font-size: 28px;"><i class="fas fa-envelope"></i></a>
-              <a href="https://ffengc.github.io/photography/" title="Photography" style="margin-right: 10px; color: #555; font-size: 28px;"><i class="fas fa-camera"></i></a>
+              <a href="https://ffengc.github.io/photography/" title="Photography" style="margin-right: 10px; color: var(--text-4); font-size: 28px;"><i class="fas fa-camera"></i></a>
             </p>
           </td>
           <td>
-            <img src="images/profile.png" border="0" width="260" style="box-shadow: 4px 4px 8px #888"></br>
+            <img src="images/profile.png" border="0" width="260" style="box-shadow: 4px 4px 8px var(--avatar-shadow)"></br>
           </td>
         </tr>
       </tbody>
@@ -76,7 +94,7 @@
     </p>
 
     <h2>News</h2>
-    <div style="max-height: 130px; overflow-y: auto; border: 1px solid #ddd; background: #fafafa; padding: 8px 4px; margin-bottom: 28px;">
+    <div style="max-height: 130px; overflow-y: auto; border: 1px solid var(--box-line); background: var(--box); padding: 8px 4px; margin-bottom: 28px;">
       <ul id="news" style="font-size: 14px; line-height: 1.4; margin: 0; padding-left: 22px;">
         <li>[2026/12/03] Our new paper <a href="https://arxiv.org/abs/2612.05381">CLoSe-WAM</a> is now available on arXiv, with a <a href="https://ffengc.github.io/CLoSe-WAM/">project page</a>.</li>
         <li>[2026/09/29] Our new paper <a href="https://arxiv.org/abs/2609.37970">PhysWAM</a> is now available on arXiv.</li>
@@ -91,111 +109,111 @@
     <div>
         <h2>Publications</h2>
         <table id="tbPublications" width="100%" style="border-collapse: collapse;">
-            <tr style="background: #ffffd0;">
+            <tr style="background: var(--highlight);">
                 <td width="200" style="padding: 10px 0 10px 14px;">
-                    <video src="images/projects/closewam_teaser.mp4" poster="images/projects/closewam_teaser.jpg" width="200" autoplay loop muted playsinline preload="metadata" style="box-shadow: 2px 2px 6px #999; display: block;"></video>
+                    <video src="images/projects/closewam_teaser.mp4" poster="images/projects/closewam_teaser.jpg" width="200" autoplay loop muted playsinline preload="metadata" style="box-shadow: 2px 2px 6px var(--figure-shadow); display: block;"></video>
                 </td>
                 <td style="padding: 10px 14px 10px 20px;">
-                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models</p>
+                    <p style="color: var(--title); font-size: 17px; margin: 0; text-wrap: balance;">CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models</p>
                     <p style="font-size: 14px; margin: 2px 0 0;"><em>arXiv preprint</em>, 2026.</p>
-                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                    <p style="color: var(--text-2); font-size: 15px; margin: 3px 0 0;">
                         <b>Fengcheng Yu</b>, Dhruv Parikh, Thang Vu, Maulik Bhatt, Yu Zeng, Junjie Ye, Igor Vasiljevic, Rowan Thomas McAllister, Charles C Ochoa, Yue Wang†, Vitor Campagnolo Guizilini†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A driving world-action model with closed-loop self-correction. In training, it drives in scenes reconstructed from real logs until a privileged teacher takes over, then learns from the teacher's recovery trajectory and the video rendered along it. At deployment, a training-free calibration rescales the next plan when the vehicle turns less than requested. Reaches a mean driving score of 75.8 on the NavSafe closed-loop benchmark.</p>
-                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/CLoSe-WAM/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2612.05381" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://github.com/ffengc/CLoSe-WAM" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a></p>
+                    <p style="color: var(--text-4); font-size: 14px; margin: 4px 0 0;">A driving world-action model with closed-loop self-correction. In training, it drives in scenes reconstructed from real logs until a privileged teacher takes over, then learns from the teacher's recovery trajectory and the video rendered along it. At deployment, a training-free calibration rescales the next plan when the vehicle turns less than requested. Reaches a mean driving score of 75.8 on the NavSafe closed-loop benchmark.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/CLoSe-WAM/" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2612.05381" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://github.com/ffengc/CLoSe-WAM" style="color: var(--accent);"><i class="fab fa-github"></i> Code </a></p>
                 </td>
             </tr>
         
-            <tr style="background: #ffffd0;">
+            <tr style="background: var(--highlight);">
                 <td width="200" style="padding: 10px 0 10px 14px;">
-                    <video src="images/projects/drivereferee_teaser.mp4" poster="images/projects/drivereferee_teaser.jpg" width="200" autoplay loop muted playsinline preload="metadata" style="box-shadow: 2px 2px 6px #999; display: block;"></video>
+                    <video src="images/projects/drivereferee_teaser.mp4" poster="images/projects/drivereferee_teaser.jpg" width="200" autoplay loop muted playsinline preload="metadata" style="box-shadow: 2px 2px 6px var(--figure-shadow); display: block;"></video>
                 </td>
                 <td style="padding: 10px 14px 10px 20px;">
-                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">DriveReferee: Geometric Safety Verdicts Need Not Be Learned for Driving World-Action Models</p>
+                    <p style="color: var(--title); font-size: 17px; margin: 0; text-wrap: balance;">DriveReferee: Geometric Safety Verdicts Need Not Be Learned for Driving World-Action Models</p>
                     <p style="font-size: 14px; margin: 2px 0 0;"><em>arXiv preprint</em>, 2026. <em>Submitted to ICRA 2027.</em></p>
-                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                    <p style="color: var(--text-2); font-size: 15px; margin: 3px 0 0;">
                         <b>Fengcheng Yu</b>, Dhruv Parikh, Junjie Ye, Maulik Bhatt, Thang Vu, Igor Vasiljevic, Vitor Guizilini†, Yue Wang†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">An analytic referee that executes the evaluator's known geometric safety rule on a scene state predicted from a single front camera, used both to distill safety preferences into a driving world-action model and to select safer candidates at deployment. Reaches 92.02 PDMS on the full NAVSIM navtest.</p>
-                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/drivereferee/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2609.22762" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://github.com/ffengc/drivereferee" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a></p>
+                    <p style="color: var(--text-4); font-size: 14px; margin: 4px 0 0;">An analytic referee that executes the evaluator's known geometric safety rule on a scene state predicted from a single front camera, used both to distill safety preferences into a driving world-action model and to select safer candidates at deployment. Reaches 92.02 PDMS on the full NAVSIM navtest.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/drivereferee/" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2609.22762" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://github.com/ffengc/drivereferee" style="color: var(--accent);"><i class="fab fa-github"></i> Code </a></p>
                 </td>
             </tr>
         
             <tr>
                 <td width="200" style="padding: 10px 0 10px 14px;">
-                    <img src="images/physwam.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
+                    <img src="images/physwam.png" width="200" style="box-shadow: 2px 2px 6px var(--figure-shadow); display: block;">
                 </td>
                 <td style="padding: 10px 14px 10px 20px;">
-                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">PhysWAM: Physically Consistent World Action Model for Autonomous Driving</p>
+                    <p style="color: var(--title); font-size: 17px; margin: 0; text-wrap: balance;">PhysWAM: Physically Consistent World Action Model for Autonomous Driving</p>
                     <p style="font-size: 14px; margin: 2px 0 0;"><em>arXiv preprint</em>, 2026. <em>Submitted to ICLR 2027.</em></p>
-                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                    <p style="color: var(--text-2); font-size: 15px; margin: 3px 0 0;">
                         Dhruv Parikh, <b>Fengcheng Yu</b>, Quankai Gao, Jiawei Yang, Junjie Ye, Maulik Bhatt, Thang Vu, Charles Ochoa, Rowan McAllister, Igor Vasiljevic, Rajgopal Kannan, Viktor Prasanna, Vitor Guizilini†, Yue Wang†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A unified world-action model that co-denoises multiview video, metric depth, and ego motion in a single flow-matching transformer. Coupled Point Projection (CPP) aligns the generated depth and ego motion with recorded LiDAR to promote physical consistency, and a label-free consensus rule selects trajectories without a learned scorer or simulator feedback.</p>
-                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://arxiv.org/abs/2609.37970" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
+                    <p style="color: var(--text-4); font-size: 14px; margin: 4px 0 0;">A unified world-action model that co-denoises multiview video, metric depth, and ego motion in a single flow-matching transformer. Coupled Point Projection (CPP) aligns the generated depth and ego motion with recorded LiDAR to promote physical consistency, and a label-free consensus rule selects trajectories without a learned scorer or simulator feedback.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://arxiv.org/abs/2609.37970" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
                 </td>
             </tr>
         
-            <tr style="background: #ffffd0;">
+            <tr style="background: var(--highlight);">
                 <td width="200" style="padding: 10px 0 10px 14px;">
-                    <img src="images/deflickering_occ.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
+                    <img src="images/deflickering_occ.png" width="200" style="box-shadow: 2px 2px 6px var(--figure-shadow); display: block;">
                 </td>
                 <td style="padding: 10px 14px 10px 20px;">
-                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">Deflickering Vision-Based Occupancy Networks through Lightweight Spatio-Temporal Correlation</p>
+                    <p style="color: var(--title); font-size: 17px; margin: 0; text-wrap: balance;">Deflickering Vision-Based Occupancy Networks through Lightweight Spatio-Temporal Correlation</p>
                     <p style="font-size: 14px; margin: 2px 0 0;"><em>Pattern Recognition</em> (<i><b>PR</b></i>), 2026.</p>
-                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                    <p style="color: var(--text-2); font-size: 15px; margin: 3px 0 0;">
                         <b>Fengcheng Yu*</b>, Haoran Xu*, Canming Xia, Ziyang Zong, Guang Tan†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">OccLinker, a plug-in that mines motion from discarded high-frequency frames to correct current-frame predictions. Raises mIoU by up to +3.09 across 4 base occupancy networks at 2.29% added memory, and improves temporal consistency by up to +7.68.</p>
-                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/occlinker/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2502.15438" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://doi.org/10.1016/j.patcog.2026.114988" style="color: #008CBA;"><i class="fas fa-book"></i> Elsevier </a><a href="https://github.com/ffengc/occlinker" style="color: #008CBA;"><i class="fab fa-github"></i> Code </a></p>
+                    <p style="color: var(--text-4); font-size: 14px; margin: 4px 0 0;">OccLinker, a plug-in that mines motion from discarded high-frequency frames to correct current-frame predictions. Raises mIoU by up to +3.09 across 4 base occupancy networks at 2.29% added memory, and improves temporal consistency by up to +7.68.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ffengc.github.io/occlinker/" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Project </a><a href="https://arxiv.org/abs/2502.15438" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Arxiv </a><a href="https://doi.org/10.1016/j.patcog.2026.114988" style="color: var(--accent);"><i class="fas fa-book"></i> Elsevier </a><a href="https://github.com/ffengc/occlinker" style="color: var(--accent);"><i class="fab fa-github"></i> Code </a></p>
                 </td>
             </tr>
         
             <tr>
                 <td width="200" style="padding: 10px 0 10px 14px;">
-                    <img src="images/cargaze.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
+                    <img src="images/cargaze.png" width="200" style="box-shadow: 2px 2px 6px var(--figure-shadow); display: block;">
                 </td>
                 <td style="padding: 10px 14px 10px 20px;">
-                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">Real-Time Multi-Camera Gaze Tracking for In-Vehicle Perception</p>
+                    <p style="color: var(--title); font-size: 17px; margin: 0; text-wrap: balance;">Real-Time Multi-Camera Gaze Tracking for In-Vehicle Perception</p>
                     <p style="font-size: 14px; margin: 2px 0 0;"><em>Manuscript under double-blind review</em>, 2026.</p>
-                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                    <p style="color: var(--text-2); font-size: 15px; margin: 3px 0 0;">
                         Chunyu Xia, Christina Suyong Shin, <b>Fengcheng Yu</b>, Chuan Li, Fan Bai, Harsha V. Madhyastha, Ramesh Govindan†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A real-time mobile sensing system that synchronizes multiple camera streams to track driver attention under limited hardware resources.</p>
+                    <p style="color: var(--text-4); font-size: 14px; margin: 4px 0 0;">A real-time mobile sensing system that synchronizes multiple camera streams to track driver attention under limited hardware resources.</p>
                 </td>
             </tr>
         
             <tr>
                 <td width="200" style="padding: 10px 0 10px 14px;">
-                    <img src="images/llm.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
+                    <img src="images/llm.png" width="200" style="box-shadow: 2px 2px 6px var(--figure-shadow); display: block;">
                 </td>
                 <td style="padding: 10px 14px 10px 20px;">
-                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</p>
+                    <p style="color: var(--title); font-size: 17px; margin: 0; text-wrap: balance;">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</p>
                     <p style="font-size: 14px; margin: 2px 0 0;"><em>AAAI Conference on Artificial Intelligence</em> (<i><b>AAAI'26</b></i>), 2026.</p>
-                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                    <p style="color: var(--text-2); font-size: 15px; margin: 3px 0 0;">
                         Ziyang Zong, Guanying Chen, Zhaohuan Zhan, <b>Fengcheng Yu</b>, Guang Tan†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">A two-stage pipeline where an LLM drafts the initial layout by chain-of-thought prompting and a conditional diffusion model refines it under physical constraints, without domain-specific training data.</p>
-                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/38417" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a><a href="https://arxiv.org/abs/2411.12279" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
+                    <p style="color: var(--text-4); font-size: 14px; margin: 4px 0 0;">A two-stage pipeline where an LLM drafts the initial layout by chain-of-thought prompting and a conditional diffusion model refines it under physical constraints, without domain-specific training data.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/38417" style="color: var(--accent); text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a><a href="https://arxiv.org/abs/2411.12279" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Arxiv </a></p>
                 </td>
             </tr>
         
             <tr>
                 <td width="200" style="padding: 10px 0 10px 14px;">
-                    <img src="images/pd-model.png" width="200" style="box-shadow: 2px 2px 6px #999; display: block;">
+                    <img src="images/pd-model.png" width="200" style="box-shadow: 2px 2px 6px var(--figure-shadow); display: block;">
                 </td>
                 <td style="padding: 10px 14px 10px 20px;">
-                    <p style="color: #080808; font-size: 17px; margin: 0; text-wrap: balance;">Parkinson's severity diagnosis explainable model based on 3D multi-head attention residual network</p>
+                    <p style="color: var(--title); font-size: 17px; margin: 0; text-wrap: balance;">Parkinson's severity diagnosis explainable model based on 3D multi-head attention residual network</p>
                     <p style="font-size: 14px; margin: 2px 0 0;"><em>Computers in Biology and Medicine</em> (<i><b>CIBM</b></i>), 2024.</p>
-                    <p style="color: #333; font-size: 15px; margin: 3px 0 0;">
+                    <p style="color: var(--text-2); font-size: 15px; margin: 3px 0 0;">
                         Jiehui Huang, Lishan Lin, <b>Fengcheng Yu</b>, Xuedong He, Wenhui Song, Jiaying Lin, Zhenchao Tang, Kang Yuan, Yucheng Li, Haofan Huang, Zhong Pei†, Wenbiao Xian†, Calvin Yu-Chian Chen†
                     </p>
-                    <p style="color: #555; font-size: 14px; margin: 4px 0 0;">MARNet, a 3D multi-head attention residual network pairing attention convolutions with an LSTM backbone to grade Parkinson's severity on the Hoehn-Yahr scale from short smartphone videos of facial expressions.</p>
-                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://www.sciencedirect.com/science/article/pii/S001048252400043X" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a></p>
+                    <p style="color: var(--text-4); font-size: 14px; margin: 4px 0 0;">MARNet, a 3D multi-head attention residual network pairing attention convolutions with an LSTM backbone to grade Parkinson's severity on the Hoehn-Yahr scale from short smartphone videos of facial expressions.</p>
+                    <p style="font-size: 15px; margin: 5px 0 0;"><a href="https://www.sciencedirect.com/science/article/pii/S001048252400043X" style="color: var(--accent); text-decoration: none;"><i class="fas fa-file-pdf"></i> Paper </a></p>
                 </td>
             </tr>
             </table>
-        <p style="font-size: 13px; color: #777; margin-top: 6px;">* Equal contribution. &nbsp;&dagger; Corresponding author.</p>
+        <p style="font-size: 13px; color: var(--text-5); margin-top: 6px;">* Equal contribution. &nbsp;&dagger; Corresponding author.</p>
     </div>
 
     <h2>Education</h2>
@@ -232,85 +250,85 @@
       <table id="tbProjects" width="100%">
         <tr>
           <td width="170">
-            <img src="images/projects/edge.png" width="150px" style="box-shadow: 2px 2px 5px #aaa">
+            <img src="images/projects/edge.png" width="150px" style="box-shadow: 2px 2px 5px var(--thumb-shadow)">
           </td>
           <td>
-            <p style="color: #080808; font-size: 16px; margin-bottom: 0;"><b>Edge FaaS Cold-Start Mitigation via EWMA + CUSUM Prediction</b></p>
-            <p style="font-size: 13px; color: #777; margin: 2px 0;"><em>USC CSCI599, Network System for Cloud Computing — Course Project, Prof. <a href="https://govindan.usc.edu">Ramesh Govindan</a></em></p>
-            <p style="font-size: 13px; color: #555; margin: 4px 0;">A clean-slate, bare-metal C++ FaaS worker targeting cold-start in edge serverless. Uses OS-level copy-on-write process primitives to isolate the prediction algorithm from container/KVM noise; the EWMA + CUSUM predictor runs in O(1) time and memory.</p>
-            <p style="font-size: 13px; margin: 4px 0;"><a href="https://ffengc.github.io/edge-faas-cpp/reports/FinalReport.pdf" style="color: #008CBA; text-decoration: none;"><i class="fas fa-file-pdf"></i> Report</a> &nbsp;<a href="https://github.com/ffengc/edge-faas-cpp" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Code</a></p>
+            <p style="color: var(--title); font-size: 16px; margin-bottom: 0;"><b>Edge FaaS Cold-Start Mitigation via EWMA + CUSUM Prediction</b></p>
+            <p style="font-size: 13px; color: var(--text-5); margin: 2px 0;"><em>USC CSCI599, Network System for Cloud Computing — Course Project, Prof. <a href="https://govindan.usc.edu">Ramesh Govindan</a></em></p>
+            <p style="font-size: 13px; color: var(--text-4); margin: 4px 0;">A clean-slate, bare-metal C++ FaaS worker targeting cold-start in edge serverless. Uses OS-level copy-on-write process primitives to isolate the prediction algorithm from container/KVM noise; the EWMA + CUSUM predictor runs in O(1) time and memory.</p>
+            <p style="font-size: 13px; margin: 4px 0;"><a href="https://ffengc.github.io/edge-faas-cpp/reports/FinalReport.pdf" style="color: var(--accent); text-decoration: none;"><i class="fas fa-file-pdf"></i> Report</a> &nbsp;<a href="https://github.com/ffengc/edge-faas-cpp" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Code</a></p>
           </td>
         </tr>
 
         <tr>
           <td width="170">
-            <img src="images/projects/haremq.png" width="150px" style="box-shadow: 2px 2px 5px #aaa">
+            <img src="images/projects/haremq.png" width="150px" style="box-shadow: 2px 2px 5px var(--thumb-shadow)">
           </td>
           <td>
-            <p style="color: #080808; font-size: 16px; margin-bottom: 0;"><b>HareMQ</b></p>
-            <p style="font-size: 13px; color: #777; margin: 2px 0;"><em>Simulation implementation of RabbitMQ core functions</em></p>
-            <p style="font-size: 13px; color: #555; margin: 4px 0;">A C++ message queue inspired by RabbitMQ. Supports direct/topic/header/fan-out exchanges, message persistence, high availability, and multiple concurrent clients. <b>Tech:</b> C/C++11, Boost, Protobuf, Muduo, SQLite3, Gtest.</p>
-            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/HareMQ" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Code</a></p>
+            <p style="color: var(--title); font-size: 16px; margin-bottom: 0;"><b>HareMQ</b></p>
+            <p style="font-size: 13px; color: var(--text-5); margin: 2px 0;"><em>Simulation implementation of RabbitMQ core functions</em></p>
+            <p style="font-size: 13px; color: var(--text-4); margin: 4px 0;">A C++ message queue inspired by RabbitMQ. Supports direct/topic/header/fan-out exchanges, message persistence, high availability, and multiple concurrent clients. <b>Tech:</b> C/C++11, Boost, Protobuf, Muduo, SQLite3, Gtest.</p>
+            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/HareMQ" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Code</a></p>
           </td>
         </tr>
 
         <tr>
           <td width="170">
-            <img src="images/projects/boost_search_engine_architecture_16x9_v2.svg" width="150px" style="box-shadow: 2px 2px 5px #aaa">
+            <img src="images/projects/boost_search_engine_architecture_16x9_v2.svg" width="150px" style="box-shadow: 2px 2px 5px var(--thumb-shadow)">
           </td>
           <td>
-            <p style="color: #080808; font-size: 16px; margin-bottom: 0;"><b>Boost Search Engine</b></p>
-            <p style="font-size: 13px; color: #777; margin: 2px 0;"><em>A search engine implementation based on the Boost library</em></p>
-            <p style="font-size: 13px; color: #555; margin: 4px 0;">A specialized search engine over the Boost library documentation — data preprocessing, inverted index construction, query processing, and ranked result presentation, with word-frequency scoring and dynamic index updates. <b>Tech:</b> C/C++11, STL, Boost, jsoncpp, cppjieba, cpp-httplib, jQuery.</p>
-            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/boost-search-engine/" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Code</a></p>
+            <p style="color: var(--title); font-size: 16px; margin-bottom: 0;"><b>Boost Search Engine</b></p>
+            <p style="font-size: 13px; color: var(--text-5); margin: 2px 0;"><em>A search engine implementation based on the Boost library</em></p>
+            <p style="font-size: 13px; color: var(--text-4); margin: 4px 0;">A specialized search engine over the Boost library documentation — data preprocessing, inverted index construction, query processing, and ranked result presentation, with word-frequency scoring and dynamic index updates. <b>Tech:</b> C/C++11, STL, Boost, jsoncpp, cppjieba, cpp-httplib, jQuery.</p>
+            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/boost-search-engine/" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Code</a></p>
           </td>
         </tr>
 
         <tr>
           <td width="170">
-            <img src="images/projects/lb-model.png" width="150px" style="box-shadow: 2px 2px 5px #aaa">
+            <img src="images/projects/lb-model.png" width="150px" style="box-shadow: 2px 2px 5px var(--thumb-shadow)">
           </td>
           <td>
-            <p style="color: #080808; font-size: 16px; margin-bottom: 0;"><b>Load-balanced Online Judge System</b></p>
-            <p style="font-size: 13px; color: #777; margin: 2px 0;"><em>An online algorithm question-solving service, similar to LeetCode</em></p>
-            <p style="font-size: 13px; color: #555; margin: 4px 0;">A LeetCode-like online coding and evaluation platform — write, submit, and judge code in the browser with instant feedback. Includes Ace editor integration and a custom load balancer over distributed multi-process/multi-thread judges. <b>Tech:</b> STL, Boost, cpp-httplib, ctemplate, jsoncpp, MySQL C Connector.</p>
-            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Load-balanced-online-OJ-system" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Code</a></p>
+            <p style="color: var(--title); font-size: 16px; margin-bottom: 0;"><b>Load-balanced Online Judge System</b></p>
+            <p style="font-size: 13px; color: var(--text-5); margin: 2px 0;"><em>An online algorithm question-solving service, similar to LeetCode</em></p>
+            <p style="font-size: 13px; color: var(--text-4); margin: 4px 0;">A LeetCode-like online coding and evaluation platform — write, submit, and judge code in the browser with instant feedback. Includes Ace editor integration and a custom load balancer over distributed multi-process/multi-thread judges. <b>Tech:</b> STL, Boost, cpp-httplib, ctemplate, jsoncpp, MySQL C Connector.</p>
+            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Load-balanced-online-OJ-system" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Code</a></p>
           </td>
         </tr>
 
         <tr>
           <td width="170">
-            <img src="images/projects/tcmalloc.png" width="150px" style="box-shadow: 2px 2px 5px #aaa">
+            <img src="images/projects/tcmalloc.png" width="150px" style="box-shadow: 2px 2px 5px var(--thumb-shadow)">
           </td>
           <td>
-            <p style="color: #080808; font-size: 16px; margin-bottom: 0;"><b>Google Tcmalloc Simulation Implementation</b></p>
-            <p style="font-size: 13px; color: #777; margin: 2px 0;"><em>A high-concurrency memory pool replacing native <code>malloc</code></em></p>
-            <p style="font-size: 13px; color: #555; margin: 4px 0;">A simulation of Google's tcmalloc, designed for multi-core servers. Aggregates same-size objects into page-aligned spans to reduce fragmentation and avoid per-core lock contention. <b>Tech:</b> STL, multi-threading, memory management, lock-free programming.</p>
-            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Google-tcmalloc-simulation-implementation" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Code</a></p>
+            <p style="color: var(--title); font-size: 16px; margin-bottom: 0;"><b>Google Tcmalloc Simulation Implementation</b></p>
+            <p style="font-size: 13px; color: var(--text-5); margin: 2px 0;"><em>A high-concurrency memory pool replacing native <code>malloc</code></em></p>
+            <p style="font-size: 13px; color: var(--text-4); margin: 4px 0;">A simulation of Google's tcmalloc, designed for multi-core servers. Aggregates same-size objects into page-aligned spans to reduce fragmentation and avoid per-core lock contention. <b>Tech:</b> STL, multi-threading, memory management, lock-free programming.</p>
+            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Google-tcmalloc-simulation-implementation" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Code</a></p>
           </td>
         </tr>
 
         <tr>
           <td width="170">
-            <img src="images/projects/logsystem.png" width="150px" style="box-shadow: 2px 2px 5px #aaa">
+            <img src="images/projects/logsystem.png" width="150px" style="box-shadow: 2px 2px 5px var(--thumb-shadow)">
           </td>
           <td>
-            <p style="color: #080808; font-size: 16px; margin-bottom: 0;"><b>Multi-pattern Logging System</b></p>
-            <p style="font-size: 13px; color: #777; margin: 2px 0;"><em>Multi-level logging with sync/async modes and pluggable sinks</em></p>
-            <p style="font-size: 13px; color: #555; margin: 4px 0;">Pluggable output sinks (console, file), thread-safe by design, applying classic OOP patterns throughout. <b>Tech:</b> design patterns (singleton, factory, builder, proxy), producer–consumer, multi-threading, GTest.</p>
-            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Multi-Pattern-Logging-System" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Code</a></p>
+            <p style="color: var(--title); font-size: 16px; margin-bottom: 0;"><b>Multi-pattern Logging System</b></p>
+            <p style="font-size: 13px; color: var(--text-5); margin: 2px 0;"><em>Multi-level logging with sync/async modes and pluggable sinks</em></p>
+            <p style="font-size: 13px; color: var(--text-4); margin: 4px 0;">Pluggable output sinks (console, file), thread-safe by design, applying classic OOP patterns throughout. <b>Tech:</b> design patterns (singleton, factory, builder, proxy), producer–consumer, multi-threading, GTest.</p>
+            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Multi-Pattern-Logging-System" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Code</a></p>
           </td>
         </tr>
 
         <tr>
           <td width="170">
-            <img src="images/projects/event-pipe.png" width="150px" style="box-shadow: 2px 2px 5px #aaa">
+            <img src="images/projects/event-pipe.png" width="150px" style="box-shadow: 2px 2px 5px var(--thumb-shadow)">
           </td>
           <td>
-            <p style="color: #080808; font-size: 16px; margin-bottom: 0;"><b>Event-Driven Pipeline Communication System Framework</b></p>
-            <p style="font-size: 13px; color: #777; margin: 2px 0;"><em>An epoll-based event-driven IPC framework</em></p>
-            <p style="font-size: 13px; color: #555; margin: 4px 0;">Modular structure for easy integration and extension across different environments. <b>Tech:</b> STL, system programming, multiplexing, pipe communication.</p>
-            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Event-Driven-Pipeline-Communication-System-Framework" style="color: #008CBA;"><i class="fas fa-project-diagram"></i> Code</a></p>
+            <p style="color: var(--title); font-size: 16px; margin-bottom: 0;"><b>Event-Driven Pipeline Communication System Framework</b></p>
+            <p style="font-size: 13px; color: var(--text-5); margin: 2px 0;"><em>An epoll-based event-driven IPC framework</em></p>
+            <p style="font-size: 13px; color: var(--text-4); margin: 4px 0;">Modular structure for easy integration and extension across different environments. <b>Tech:</b> STL, system programming, multiplexing, pipe communication.</p>
+            <p style="font-size: 13px; margin: 4px 0;"><a href="https://github.com/ffengc/Event-Driven-Pipeline-Communication-System-Framework" style="color: var(--accent);"><i class="fas fa-project-diagram"></i> Code</a></p>
           </td>
         </tr>
       </table>
@@ -418,6 +436,48 @@
     </div>
 
   </div>
+  <script>
+    // Theme switch: Auto (follows the system setting) / Light / Dark. The choice is remembered per browser.
+    // Clicks go Auto -> the opposite of the system look -> the system look -> Auto, so the first click always changes the page.
+    (function () {
+      var KEY = 'homepage:theme', MODES = ['auto', 'light', 'dark'], LABELS = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+      var root = document.documentElement, button = document.getElementById('theme-toggle');
+      var mode = MODES.indexOf(root.getAttribute('data-theme-mode')) >= 0 ? root.getAttribute('data-theme-mode') : 'auto';
+      var system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function systemTheme() {
+        return system && system.matches ? 'dark' : 'light';
+      }
+
+      function order() {
+        var sys = systemTheme();
+        return ['auto', sys === 'dark' ? 'light' : 'dark', sys];
+      }
+
+      function apply() {
+        root.setAttribute('data-theme-mode', mode);
+        root.setAttribute('data-theme', mode === 'auto' ? systemTheme() : mode);
+        button.setAttribute('data-mode', mode);
+        button.lastElementChild.textContent = LABELS[mode];
+        button.title = mode === 'auto' ? 'Theme follows your system setting. Click for ' + order()[1] + '.' : 'Theme: ' + LABELS[mode] + '. Click to change.';
+      }
+
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        var next = order();
+        mode = next[(next.indexOf(mode) + 1) % next.length];
+        try { localStorage.setItem(KEY, mode); } catch (e) {}
+        if (document.startViewTransition && !still) document.startViewTransition(apply); else apply();
+      });
+      apply();
+
+      // In Auto mode, follow the system setting when it changes while the page is open.
+      function follow() { if (mode === 'auto') apply(); }
+      if (system && system.addEventListener) system.addEventListener('change', follow);
+      else if (system && system.addListener) system.addListener(follow);
+    })();
+  </script>
 </body>
 
 </html>
