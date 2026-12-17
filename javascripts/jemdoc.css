@@ -24,6 +24,10 @@
   --avatar-shadow: #888888;
   --figure-shadow: #999999;   /* paper teasers */
   --thumb-shadow: #aaaaaa;    /* project thumbnails */
+  --tag-top: #2f60ab;         /* venue label on teasers */
+  --tag-bottom: #1f4583;
+  --tag-fold: #12294f;
+  --tag-shadow: rgba(10, 25, 55, 0.35);
   color-scheme: light;
 }
 
@@ -48,6 +52,10 @@
   --avatar-shadow: rgba(0, 0, 0, 0.6);
   --figure-shadow: rgba(0, 0, 0, 0.55);
   --thumb-shadow: rgba(0, 0, 0, 0.55);
+  --tag-top: #3162ab;
+  --tag-bottom: #234b8b;
+  --tag-fold: #1b3867;
+  --tag-shadow: rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -452,6 +460,35 @@ body {
 #theme-toggle[data-mode="auto"] .icon-auto,
 #theme-toggle[data-mode="light"] .icon-light,
 #theme-toggle[data-mode="dark"] .icon-dark { display: block; }
+
+/* Venue label on a paper's teaser: a ribbon that folds round the picture's left edge. */
+.venue-tag {
+  position: absolute;
+  top: 4px;
+  left: -6px;
+  padding: 5px 10px 5px 11px;
+  border-radius: 2px 3px 3px 0;
+  background: linear-gradient(var(--tag-top), var(--tag-bottom));
+  box-shadow: 0 2px 5px var(--tag-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.82);
+  font: 500 10.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.venue-tag b {
+  color: #ffffff;
+  font-weight: 700;
+}
+.venue-tag::after {           /* the fold */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  border: solid transparent;
+  border-width: 0 6px 5px 0;
+  border-right-color: var(--tag-fold);
+}
 
 /* Dark theme details. The school seals are dark lines on a transparent background, so they turn
    light. Figures keep their colours but are dimmed a little, and come back to full brightness under
